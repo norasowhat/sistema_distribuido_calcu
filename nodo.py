@@ -28,6 +28,11 @@ def retransmitir_broadcast(mensaje_dict, emisor_conn=None):
             return
         mensajes_procesados.add(id_msg)
 
+    huella = mensaje_dict.setdefault("huella", [])
+    marca_nodo = f"NODO_{PUERTO_LOCAL}"
+    if marca_nodo not in huella:
+        huella.append(marca_nodo)
+
     paquete = (json.dumps(mensaje_dict) + "\n").encode('utf-8')
 
     with lock:

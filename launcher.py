@@ -22,7 +22,7 @@ def desplegar_sistema():
         cmd_gui = ["python", "celula_gui.py", str(puerto), f"GUI_N{idx}"]
         subprocess.Popen(cmd_gui, creationflags=CREATE_NO_WINDOW)
 
-    print("20 células y 4 nodos arriba")
+    print("Sistema ADS desplegado: 4 nodos en malla, 16 células servidor y 4 GUIs activas.")
 
 if __name__ == "__main__":
     desplegar_sistema()
